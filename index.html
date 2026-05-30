@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StyleBudget - Smart Fashion Shopping</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1>StyleBudget</h1>
+                <p class="tagline">Shop Smart, Look Great</p>
+            </div>
+            <button class="nav-toggle" id="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="search-container">
+                <input type="text" id="search-input" class="search-input" placeholder="Search: dress, shoes, women, kids, formal, casual...">
+                <button id="search-btn" class="search-btn">🔍</button>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#tops" class="nav-link">Tops</a></li>
+                <li><a href="#pants" class="nav-link">Pants</a></li>
+                <li><a href="#shoes" class="nav-link">Shoes</a></li>
+                <li><a href="#accessories" class="nav-link">Accessories</a></li>
+                <li><a href="#cart" class="nav-link">Cart <span class="badge" id="cart-badge">0</span></a></li>
+                <li><a href="#favorites" class="nav-link">Favorites <span class="badge" id="fav-badge">0</span></a></li>
+                <li><a href="#feedback" class="nav-link">Feedback</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h1 class="hero-title"><span class="style-text">Style</span><span class="budget-text">Budget</span></h1>
+                <p class="hero-subtitle">Luxury Looks, Wallet-Friendly Prices</p>
+                <p class="hero-description">Curate Your Perfect Wardrobe Without Breaking the Bank</p>
+                <button id="shop-now-btn" class="btn-shop-now"><span>SHOP NOW</span></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Budget Modal -->
+    <div class="modal" id="budget-modal">
+        <div class="modal-content budget-modal-content">
+            <button class="modal-close" id="budget-modal-close">×</button>
+            <h2 class="modal-title">Set Your Budget</h2>
+            <p class="modal-subtitle">Let's find the perfect styles within your budget</p>
+            <div class="budget-input-group">
+                <label for="budget-input">Enter Your Budget (₹):</label>
+                <input type="number" id="budget-input" placeholder="e.g., 5000" min="0">
+                <button id="set-budget-btn" class="btn-primary">Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood/Occasion Selector Modal -->
+    <div class="modal" id="mood-modal">
+        <div class="modal-content mood-modal-content">
+            <button class="modal-close" id="mood-modal-close">×</button>
+            <h2 class="modal-title">What's the Occasion?</h2>
+            <p class="modal-subtitle">Select your mood or event to see perfect outfit suggestions</p>
+            <div class="mood-grid">
+                <div class="mood-card" data-mood="college-party">
+                    <div class="mood-icon">🎉</div>
+                    <h3>College Party</h3>
+                    <p>Trendy & Fun</p>
+                </div>
+                <div class="mood-card" data-mood="wedding">
+                    <div class="mood-icon">💒</div>
+                    <h3>Wedding</h3>
+                    <p>Elegant & Formal</p>
+                </div>
+                <div class="mood-card" data-mood="office">
+                    <div class="mood-icon">💼</div>
+                    <h3>Office Wear</h3>
+                    <p>Professional & Smart</p>
+                </div>
+                <div class="mood-card" data-mood="casual-outing">
+                    <div class="mood-icon">☕</div>
+                    <h3>Casual Outing</h3>
+                    <p>Relaxed & Comfy</p>
+                </div>
+                <div class="mood-card" data-mood="date-night">
+                    <div class="mood-icon">🌹</div>
+                    <h3>Date Night</h3>
+                    <p>Romantic & Stylish</p>
+                </div>
+                <div class="mood-card" data-mood="gym-sports">
+                    <div class="mood-icon">🏃</div>
+                    <h3>Gym & Sports</h3>
+                    <p>Active & Athletic</p>
+                </div>
+                <div class="mood-card" data-mood="festival">
+                    <div class="mood-icon">🎊</div>
+                    <h3>Festival</h3>
+                    <p>Vibrant & Traditional</p>
+                </div>
+                <div class="mood-card" data-mood="beach-vacation">
+                    <div class="mood-icon">🏖️</div>
+                    <h3>Beach/Vacation</h3>
+                    <p>Breezy & Light</p>
+                </div>
+                <div class="mood-card" data-mood="browse-all">
+                    <div class="mood-icon">👗</div>
+                    <h3>Browse All</h3>
+                    <p>See Everything</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mood-Based Products Section -->
+    <section id="mood-products" class="mood-products-section" style="display: none;">
+        <div class="container">
+            <div class="mood-header">
+                <h2 class="section-title" id="mood-title">Perfect Styles for You</h2>
+                <button class="btn-change-mood" id="change-mood-btn">Change Occasion</button>
+            </div>
+            <div class="product-grid" id="mood-products-grid"></div>
+        </div>
+    </section>
+
+    <!-- Budget Display -->
+    <div class="budget-display" id="budget-display" style="display: none;">
+        <div class="budget-info">
+            <div class="budget-item">
+                <span class="budget-label">Total Budget:</span>
+                <span class="budget-value" id="total-budget">₹0</span>
+            </div>
+            <div class="budget-item">
+                <span class="budget-label">Cart Total:</span>
+                <span class="budget-value" id="cart-total-display">₹0</span>
+            </div>
+            <div class="budget-item">
+                <span class="budget-label">Remaining:</span>
+                <span class="budget-value" id="remaining-budget">₹0</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Alert -->
+    <div class="budget-alert" id="budget-alert" style="display: none;">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-content">
+            <p class="alert-message" id="alert-message"></p>
+            <div class="alternatives" id="alternatives-container"></div>
+        </div>
+        <button class="alert-close" id="alert-close">×</button>
+    </div>
+
+    <!-- Search Results Section -->
+    <section id="search-results" class="search-results-section" style="display: none;">
+        <div class="container">
+            <div class="search-header">
+                <h2 class="section-title" id="search-title">Search Results</h2>
+                <button class="btn-clear-search" id="clear-search-btn">Clear Search</button>
+            </div>
+            <div class="product-grid" id="search-results-grid"></div>
+        </div>
+    </section>
+
+    <!-- Tops Section -->
+    <section id="tops" class="category-section">
+        <div class="container">
+            <h2 class="section-title">👕 Tops</h2>
+            <div class="product-grid" id="tops-grid"></div>
+        </div>
+    </section>
+
+    <!-- Pants Section -->
+    <section id="pants" class="category-section">
+        <div class="container">
+            <h2 class="section-title">👖 Pants</h2>
+            <div class="product-grid" id="pants-grid"></div>
+        </div>
+    </section>
+
+    <!-- Shoes Section -->
+    <section id="shoes" class="category-section">
+        <div class="container">
+            <h2 class="section-title">👟 Shoes</h2>
+            <div class="product-grid" id="shoes-grid"></div>
+        </div>
+    </section>
+
+    <!-- Accessories Section -->
+    <section id="accessories" class="category-section">
+        <div class="container">
+            <h2 class="section-title">👜 Accessories</h2>
+            <div class="product-grid" id="accessories-grid"></div>
+        </div>
+    </section>
+
+    <!-- Product Detail Modal -->
+    <div class="modal" id="product-detail-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">×</button>
+            <div class="product-detail-container">
+                <div class="product-gallery">
+                    <div class="gallery-main">
+                        <img id="main-image" src="" alt="Product Image">
+                        <button class="gallery-nav prev" id="prev-image">‹</button>
+                        <button class="gallery-nav next" id="next-image">›</button>
+                    </div>
+                    <div class="gallery-thumbnails" id="thumbnails-container"></div>
+                </div>
+                <div class="product-detail-info">
+                    <h2 id="detail-product-name"></h2>
+                    <p class="detail-price" id="detail-product-price"></p>
+                    <p class="detail-description" id="detail-product-description"></p>
+                    <div class="style-tips" id="detail-style-tips"></div>
+                    <div class="product-actions-large">
+                        <button class="btn-add-cart-large" id="detail-add-cart">Add to Cart</button>
+                        <button class="btn-like-large" id="detail-like">❤️ Like</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Section -->
+    <section id="cart" class="cart-section">
+        <div class="container">
+            <h2 class="section-title">🛒 My Selection</h2>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-message">Your cart is empty. Start shopping!</p>
+            </div>
+            <div class="cart-footer" id="cart-footer" style="display: none;">
+                <div class="cart-total">
+                    <span>Total:</span>
+                    <span class="total-amount" id="cart-total">₹0</span>
+                </div>
+                <button class="btn-clear-cart" id="clear-cart-btn">Clear All</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Favorites Section -->
+    <section id="favorites" class="favorites-section">
+        <div class="container">
+            <h2 class="section-title">❤️ My Favorites</h2>
+            <div class="favorites-grid" id="favorites-grid">
+                <p class="empty-message">No favorites yet. Start liking products!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Feedback Section -->
+    <section id="feedback" class="feedback-section">
+        <div class="container">
+            <h2 class="section-title">💬 Feedback</h2>
+            <div class="feedback-form-container">
+                <div class="feedback-form-header">
+                    <h3>Share Your Experience</h3>
+                    <p>We'd love to hear from you!</p>
+                </div>
+                <div class="feedback-form-body">
+                    <form id="feedback-form">
+                        <div class="form-group">
+                            <label for="feedback-name">Your Name:</label>
+                            <input type="text" id="feedback-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Rating:</label>
+                            <div class="star-rating" id="star-rating">
+                                <span class="star" data-rating="1">☆</span>
+                                <span class="star" data-rating="2">☆</span>
+                                <span class="star" data-rating="3">☆</span>
+                                <span class="star" data-rating="4">☆</span>
+                                <span class="star" data-rating="5">☆</span>
+                            </div>
+                            <input type="hidden" id="rating-value" value="0">
+                        </div>
+                        <div class="form-group">
+                            <label for="feedback-comment">Your Feedback:</label>
+                            <textarea id="feedback-comment" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Submit Feedback</button>
+                    </form>
+                </div>
+            </div>
+            <div class="feedback-list" id="feedback-list"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2024 StyleBudget. All rights reserved.</p>
+    </footer>
+
+    <script src="js/models.js"></script>
+    <script src="js/shoppingDatabase.js"></script>
+    <script src="js/productCatalog.js"></script>
+    <script src="js/cartManager.js"></script>
+    <script src="js/favoritesManager.js"></script>
+    <script src="js/budgetTracker.js"></script>
+    <script src="js/imageGallery.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
